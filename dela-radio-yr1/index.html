@@ -10,7 +10,7 @@
   <!-- Une seule police Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -224,7 +224,9 @@
             <a class="btn btn-primary" href="https://www.google.com/maps/place/Caf%C3%A9+Restaurant+de+la+Radio/@46.197007,6.137938,17z" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
           </div>
           <div class="map-frame">
-            <iframe title="Carte : Café Restaurant de la Radio, Boulevard Carl-Vogt 73, 1205 Genève" src="https://www.google.com/maps?q=Caf%C3%A9+Restaurant+de+la+Radio,+Boulevard+Carl-Vogt+73,+1205+Gen%C3%A8ve,+Suisse&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a href="https://www.google.com/maps/search/Caf%C3%A9+Restaurant+de+la+Radio,+Boulevard+Carl-Vogt+73,+1205+Gen%C3%A8ve,+Suisse" target="_blank" rel="noopener" class="map-link">
+          <span aria-hidden="true">📍</span> Ouvrir dans Google Maps
+        </a>
           </div>
         </div>
       </section>
@@ -240,7 +242,7 @@
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
