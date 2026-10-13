@@ -105,6 +105,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 112px;
 }
 
 body {
@@ -405,6 +406,8 @@ a { color: inherit; }
 .menu-tabs { margin-top: 1rem; }
 .tab-buttons {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: .5rem;
   background: #fff;
   border: 2px solid var(--color-border);

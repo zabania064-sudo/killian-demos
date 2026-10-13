@@ -21,8 +21,8 @@ window.SITE_CONFIG = {
   address: "Boulevard Carl-Vogt 73, 1205 Genève, Suisse",
   mapsLink:
     "https://www.google.com/maps/place/Caf%C3%A9+Restaurant+de+la+Radio/@46.197007,6.137938,17z",
-  mapsEmbed:
-    "https://www.google.com/maps?q=Caf%C3%A9+Restaurant+de+la+Radio,+Boulevard+Carl-Vogt+73,+1205+Gen%C3%A8ve,+Suisse&output=embed",
+  mapsDirections:
+    "https://www.google.com/maps/dir/?api=1&destination=Caf%C3%A9+Restaurant+de+la+Radio,+Boulevard+Carl-Vogt+73,+1205+Gen%C3%A8ve,+Suisse",
 
   /* Réputation — note Google VÉRIFIÉE le 2026-10-13 */
   rating: 4.2,

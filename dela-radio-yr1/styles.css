@@ -32,9 +32,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Neutralise la marge par défaut du navigateur sur <figure>
+   (1em 40px) : sans cela, les vignettes de la galerie sont
+   écrasées dans leur colonne de grille et les légendes sont tronquées. */
+figure { margin: 0; }
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -175,6 +181,12 @@ img, svg { display: block; max-width: 100%; }
   background: transparent;
   color: var(--cream);
   border-color: rgba(247, 240, 227, 0.55);
+}
+/* Bouton secondaire sur fond clair (carte de localisation). */
+.btn-outline {
+  background: transparent;
+  color: var(--espresso);
+  border-color: var(--espresso);
 }
 .btn-ghost:hover {
   background: rgba(247, 240, 227, 0.12);
@@ -421,7 +433,15 @@ img, svg { display: block; max-width: 100%; }
   transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
 }
 .gallery-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-.gallery-item svg { width: 100%; height: 100%; }
+/* L'illustration occupe le haut de la vignette : sans cela, elle
+   descend jusque dans la zone de la légende et chevauche le texte. */
+.gallery-item svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+}
 .gallery-item figcaption {
   position: absolute;
   left: 0;
@@ -535,22 +555,33 @@ img, svg { display: block; max-width: 100%; }
   color: var(--muted);
 }
 .contact-list .value { margin: 0.15rem 0 0; font-weight: 500; }
+/* L'e-mail est une longue chaîne sans espace : sans ces règles, le
+   flex/grid refuse de rétrécir et la section déborde à 320px. */
+.contact-list li > div { min-width: 0; }
+.contact-grid > * { min-width: 0; }
+.contact-list .value a { overflow-wrap: anywhere; }
 .contact-list a { color: var(--espresso); text-underline-offset: 3px; }
 .contact-list a:hover { color: var(--gold); }
-.map-frame {
+.location-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
   box-shadow: var(--shadow);
   background: var(--paper);
-  min-height: 320px;
+  padding: 1.5rem;
 }
-.map-frame iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 320px;
-  border: 0;
-  display: block;
+.location-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+.location-card-address {
+  font-style: normal;
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+.location-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* --- Pied de page --- */
