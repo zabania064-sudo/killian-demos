@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Bee Cafe Cebu — styles
+   --------------------------------------------------------------------------
+   COLOR THEORY: analogous honey/amber palette. Honey (#F5A623) + deep amber
+   (#D97706) + dark roast brown (#3E2A1C) sit adjacent on the warm side of the
+   color wheel — a cozy, appetizing warmth that fits a café. Espresso brown is
+   the DOMINANT surface/text tone for grounding; honey is the ACCENT (brand
+   mark, CTAs, highlights) for energy. Warm cream (#FFF8ED) background keeps
+   everything airy. Contrast: espresso-on-cream ~13:1, cream-on-espresso ~13:1,
+   deep-amber-on-cream (kicker #8F5208) ~4.9:1 — all AA.
+   TYPOGRAPHY: Fraunces (display serif, warm café character) + system sans body.
+   ========================================================================== */
+
+:root {
+  --color-bg: #FFF8ED;
+  --color-surface: #FFFFFF;
+  --color-espresso: #3E2A1C;
+  --color-espresso-deep: #2C1E13;
+  --color-honey: #F5A623;
+  --color-amber-deep: #8F5208;
+  --color-cream-text: #FFF8ED;
+  --color-muted: #6B4F35;
+  --color-border: #EAD9BE;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --space: 1rem;
+  --radius: 1rem;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-espresso);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-espresso-deep);
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--color-espresso-deep); }
+
+img, svg { display: block; }
+
+.wrap {
+  width: min(68rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* --- skip link --- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-espresso);
+  color: var(--color-cream-text);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 100;
+  font-weight: 600;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* --- focus --- */
+:focus-visible {
+  outline: 3px solid var(--color-honey);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease),
+              color 180ms var(--ease), box-shadow 180ms var(--ease),
+              border-color 180ms var(--ease);
+}
+
+.btn-primary {
+  background: var(--color-espresso);
+  color: var(--color-cream-text);
+  box-shadow: 0 6px 20px rgba(62, 42, 28, 0.25);
+}
+.btn-primary:hover {
+  background: var(--color-espresso-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(62, 42, 28, 0.3);
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-espresso-deep);
+  border-color: var(--color-espresso);
+}
+.btn-ghost:hover {
+  background: var(--color-espresso);
+  color: var(--color-cream-text);
+  transform: translateY(-2px);
+}
+.btn-ghost:active { transform: translateY(0) scale(0.98); }
+
+.btn-small {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* --- header --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 248, 237, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.6rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  min-height: 44px;
+}
+.brand-mark { width: 32px; height: 32px; flex: none; }
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-espresso-deep);
+  white-space: nowrap;
+}
+.brand-locale {
+  color: var(--color-amber-deep);
+  font-style: italic;
+  font-weight: 600;
+}
+.site-nav {
+  display: none;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-espresso);
+  border-radius: 0.6rem;
+  transition: background-color 160ms var(--ease);
+}
+.site-nav a:hover { background: rgba(245, 166, 35, 0.18); }
+.header-call { margin-left: auto; }
+
+/* --- hero --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-espresso-deep);
+  color: var(--color-cream-text);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60rem 28rem at 85% -10%, rgba(245, 166, 35, 0.38), transparent 60%),
+    radial-gradient(45rem 30rem at -15% 110%, rgba(217, 119, 6, 0.35), transparent 60%),
+    radial-gradient(30rem 20rem at 50% 50%, rgba(143, 82, 8, 0.25), transparent 70%),
+    linear-gradient(160deg, #4A2E17 0%, #2C1E13 100%);
+}
+.hero-inner {
+  position: relative;
+  padding-block: clamp(3.5rem, 12vw, 7rem);
+  text-align: center;
+}
+.hero-kicker {
+  color: var(--color-honey);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  color: var(--color-cream-text);
+  margin-bottom: 0.75rem;
+}
+.hero-desc {
+  font-size: clamp(1.05rem, 3.5vw, 1.3rem);
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  color: #F3E7D3;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}
+.hero-cta .btn-ghost {
+  color: var(--color-cream-text);
+  border-color: var(--color-honey);
+}
+.hero-cta .btn-ghost:hover {
+  background: var(--color-honey);
+  color: var(--color-espresso-deep);
+}
+
+/* --- sections --- */
+.section { padding-block: clamp(3rem, 9vw, 5.5rem); }
+.section-kicker {
+  color: var(--color-amber-deep);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.lead {
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  color: var(--color-muted);
+  max-width: 42rem;
+}
+.section-note {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* --- about / amenities --- */
+.amenity-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.amenity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.amenity-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(62, 42, 28, 0.12);
+}
+.amenity-list svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--color-amber-deep);
+}
+
+/* --- menu --- */
+.menu { background: var(--color-surface); border-block: 1px solid var(--color-border); }
+.menu-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.menu-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(62, 42, 28, 0.12);
+}
+.menu-card h3 {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--color-honey);
+}
+.menu-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.menu-card li {
+  padding-left: 1.4rem;
+  position: relative;
+}
+.menu-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--color-honey);
+  transform: rotate(45deg);
+}
+
+/* --- visit --- */
+.visit-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.hours-card, .location-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+.hours-card dl { margin: 0 0 1rem; display: grid; gap: 1rem; }
+.hours-card dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-espresso-deep);
+}
+.hours-card dd { margin: 0.15rem 0 0; color: var(--color-muted); }
+.hours-note {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-amber-deep);
+}
+.location-card address {
+  font-style: normal;
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+/* --- contact --- */
+.contact-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.contact-list svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--color-amber-deep);
+}
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease);
+}
+.contact-list a:hover { color: var(--color-amber-deep); }
+
+/* --- footer --- */
+.site-footer {
+  background: var(--color-espresso-deep);
+  color: #D9C7AC;
+  padding-block: 2rem;
+  text-align: center;
+}
+.site-footer p { margin: 0; font-size: 0.95rem; }
+
+/* --- scroll reveal (JS adds .js to <html>; no JS = fully visible) --- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- breakpoints --- */
+@media (min-width: 640px) {
+  .site-nav { display: flex; }
+  .header-call { margin-left: 0.5rem; }
+  .amenity-list { grid-template-columns: repeat(3, 1fr); }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+  .visit-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
