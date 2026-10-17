@@ -61,7 +61,7 @@ window.OliveAndFigsConfig = {
   },
 
   footer: {
-    credit: "Concept preview by Vince J.. Not the official site of Olive & Figs.",
+    credit: "Concept preview by Vince J. Not the official site of Olive & Figs.",
     built: "Custom-coded demo — no booking or ordering here, just a hello."
   }
 };

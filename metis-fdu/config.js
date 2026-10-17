@@ -31,5 +31,5 @@ window.METIS_CONFIG = {
     ],
     beers: ["Cardinal blonde", "Valaisanne", "Grimbergen blanche", "Schneider weisse", "Brooklyn lager"]
   },
-  footerDisclaimer: "Aperçu conceptuel par Vince J.. Ceci n'est pas le site officiel du Café Métis."
+  footerDisclaimer: "Aperçu conceptuel par Vince J. Ceci n'est pas le site officiel du Café Métis."
 };

@@ -39,5 +39,5 @@ window.SITE_CONFIG = {
 
   /* Mention légale — formulation exigée, en français */
   disclaimer:
-    "Aperçu conceptuel par Vince J.. Ceci n'est pas le site officiel du Café Restaurant de la Radio."
+    "Aperçu conceptuel par Vince J. Ceci n'est pas le site officiel du Café Restaurant de la Radio."
 };
