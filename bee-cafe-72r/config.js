@@ -26,5 +26,5 @@ window.BEE_CAFE_CONFIG = {
     "Desserts": ["Chocolate Cake"]
   },
   amenities: ["Wi-Fi", "Coworking space", "Charging ports & outlet access"],
-  footerDisclaimer: "Concept preview by Killian. Not the official site of Bee Cafe Cebu."
+  footerDisclaimer: "Concept preview by Vince J.. Not the official site of Bee Cafe Cebu."
 };

@@ -15,5 +15,5 @@ window.SITE = {
   instagram: { handle: "@eat.and_", url: "https://www.instagram.com/eat.and_" },
   facebook: { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61556573985994" },
   menuCategories: ["Starters", "Mains", "Desserts & Drinks"], /* no public menu found — placeholders render */
-  footerLine: "Concept preview by Killian. Not the official site of Eat&."
+  footerLine: "Concept preview by Vince J.. Not the official site of Eat&."
 };
